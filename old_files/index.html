@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Lok Narayan | Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #121212;
+            --gray: #1f1f1f;
+            --light-gray: #d1d5db;
+            --accent: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--black);
+            color: var(--light-gray);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(30, 30, 30, 0.95));
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .profile-img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 8px solid var(--accent);
+            object-fit: cover;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero-text .title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .card {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px -12px rgba(156, 163, 175, 0.25);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-bar {
+            margin: 1.5rem 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .bar {
+            height: 12px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #e5e7eb);
+            border-radius: 10px;
+            width: 0;
+            transition: width 2s ease;
+        }
+
+        /* Projects & Timeline */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 100px;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 44px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 8px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: black;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.08);
+        }
+
+        footer {
+            background: #050505;
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MLN</div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#certifications">Certifications</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="profile.jpg" alt="M. Lok Narayan" class="profile-img">
+                <div class="hero-text">
+                    <h1>M. LOK NARAYAN</h1>
+                    <p class="title">B.E. Computer Science Engineering Student</p>
+                    <p style="font-size:1.4rem; max-width:520px;">
+                        Creative Full Stack Developer skilled in building responsive web applications, modern UI/UX, and
+                        AI-powered solutions.
+                    </p>
+                    <br><br>
+                    <a href="#" onclick="window.open('https://your-resume-link.pdf', '_blank')" class="btn">Download
+                        Resume</a>
+                    <a href="https://www.linkedin.com/in/lok-narayan-m-610a463b6" target="_blank" class="btn"
+                        style="background:transparent; color:var(--accent); border:2px solid var(--accent); margin-left:15px;">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container section-animate">
+            <h2>About Me</h2>
+            <p style="max-width:900px; margin:0 auto; font-size:1.25rem; text-align:center;">
+                Computer Science Engineering student at Velammal Institute of Technology, Chennai.
+                Completed a remote internship at Infosys Technologies where I gained hands-on experience in full-stack
+                development,
+                REST API integration, debugging, and delivering user-centric web solutions. Passionate about Full Stack
+                Development,
+                Web Designing, AI Tools, and Team Management.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" style="background: var(--dark);">
+        <div class="container section-animate">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>Full Stack Development</h3>
+                    <div class="skill-bar">
+                        <div class="skill-name">HTML, CSS, JS, PHP <span>90%</span></div>
+                        <div class="bar">
+                            <div class="progress" style="width:90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Web Designing</h3>
+                    <div class="skill-bar">
+                        <div class="skill-name">Canva, Responsive Design <span>85%</span></div>
+                        <div class="bar">
+                            <div class="progress" style="width:85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Poster Designing</h3>
+                    <div class="skill-bar">
+                        <div class="skill-name">Advanced <span>80%</span></div>
+                        <div class="bar">
+                            <div class="progress" style="width:80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>AI Tools & Usage</h3>
+                    <div class="skill-bar">
+                        <div class="skill-name">Advanced <span>75%</span></div>
+                        <div class="bar">
+                            <div class="progress" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container section-animate">
+            <h2>Key Projects</h2>
+            <div class="projects-grid">
+                <div class="card">
+                    <h3>Resume Analyser</h3>
+                    <p>AI-powered tool for resume analysis and improvement suggestions.</p>
+                </div>
+                <div class="card">
+                    <h3>Jarvis UI Concept</h3>
+                    <p>Modern voice-assisted AI interface with interactive elements.</p>
+                </div>
+                <div class="card">
+                    <h3>Skill Flow</h3>
+                    <p>Platform for tracking and enhancing technical skills.</p>
+                </div>
+                <div class="card">
+                    <h3>Portfolio Analyser</h3>
+                    <p>Tool to evaluate and optimize personal portfolios.</p>
+                </div>
+                <div class="card">
+                    <h3>Code Reviewer</h3>
+                    <p>Automated code review and feedback system.</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:3rem;">
+                <a href="https://github.com/loknarayanpro-coder" target="_blank"
+                    style="color:var(--accent); font-size:1.2rem;">Explore more on GitHub →</a>
+            </p>
+        </div>
+    </section>
+
+    <section id="experience" style="background: var(--dark);">
+        <div class="container section-animate">
+            <h2>Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Software Developer Intern</h3>
+                    <p><strong>Infosys Technologies</strong> • Feb 2026 – Apr 2026 • Remote</p>
+                    <ul style="margin-top:1rem; padding-left:1.5rem;">
+                        <li>Collaborated with senior developers on responsive web applications using HTML, CSS,
+                            JavaScript & PHP</li>
+                        <li>Designed and implemented RESTful APIs</li>
+                        <li>Troubleshot and debugged code to improve software reliability</li>
+                        <li>Provided technical support to end-users enhancing customer satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container section-animate">
+            <h2>Certifications</h2>
+            <div class="projects-grid">
+                <div class="card">Full Stack Developer – Feb 2026</div>
+                <div class="card">NCAT – May 2025</div>
+                <div class="card">Certified Canva Designer – Apr 2026</div>
+                <div class="card">Python Development Course – Jun 2026</div>
+                <div class="card">Vibe Coding Course – Apr 2026</div>
+                <div class="card">Marketing with Canva – Apr 2026</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container section-animate">
+            <h2>Let's Connect</h2>
+            <p style="text-align:center; font-size:1.4rem; margin:2.5rem 0;">
+                📧 loknarayanpro@gmail.com<br>
+                📞 +91 93453 73317<br>
+                📍 Chennai, India<br>
+                Date of Birth: 30/12/2006 | Nationality: Indian
+            </p>
+            <div style="text-align:center; font-size:2rem;">
+                <a href="https://www.linkedin.com/in/lok-narayan-m-610a463b6" target="_blank"
+                    style="color:var(--accent); margin:0 20px;"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/loknarayanpro-coder" target="_blank"
+                    style="color:var(--accent); margin:0 20px;"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 M. Lok Narayan • Built with Passion</p>
+    </footer>
+
+    <script>
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section-animate, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Trigger skill bars animation when in view
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.progress').forEach(bar => {
+                        bar.style.width = bar.style.width || '0%';
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.card').forEach(card => skillObserver.observe(card));
+    </script>
+</body>
+
+</html>
